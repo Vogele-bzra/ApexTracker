@@ -21,11 +21,12 @@
     </header>
 
     <main class="dashboard-content">
-      <h1>Meine Favoriten</h1>
+      <h1>Meine Garage</h1>
+      <p>Hier kannst du 1 Team, 2 Fahrer und 1 Fahrzeug speichern.</p>
       <p id="loading-msg">Lade Daten...</p>
 
       <section>
-        <h2>Favorisierte Teams</h2>
+        <h2>Dein Team</h2>
         <table id="fav-teams-table">
           <thead>
             <tr>
@@ -40,11 +41,11 @@
           </thead>
           <tbody></tbody>
         </table>
-        <p class="empty-msg" id="empty-teams">Keine Teams favorisiert.</p>
+        <p class="empty-msg" id="empty-teams">Kein Team in der Garage.</p>
       </section>
 
       <section>
-        <h2>Favorisierte Fahrer</h2>
+        <h2>Deine Fahrer</h2>
         <table id="fav-drivers-table">
           <thead>
             <tr>
@@ -61,11 +62,11 @@
           </thead>
           <tbody></tbody>
         </table>
-        <p class="empty-msg" id="empty-drivers">Keine Fahrer favorisiert.</p>
+        <p class="empty-msg" id="empty-drivers">Keine Fahrer in der Garage.</p>
       </section>
 
       <section>
-        <h2>Favorisierte Fahrzeuge</h2>
+        <h2>Dein Fahrzeug</h2>
         <table id="fav-vehicles-table">
           <thead>
             <tr>
@@ -78,7 +79,7 @@
           </thead>
           <tbody></tbody>
         </table>
-        <p class="empty-msg" id="empty-vehicles">Keine Fahrzeuge favorisiert.</p>
+        <p class="empty-msg" id="empty-vehicles">Kein Fahrzeug in der Garage.</p>
       </section>
     </main>
 
@@ -123,7 +124,16 @@
         const emptyMsg = document.getElementById(emptyMsgId);
         tbody.innerHTML = "";
 
+        if (type === 'vehicles') {
+          console.log(`[${type}] All items:`, allItems);
+          console.log(`[${type}] Favorite IDs:`, favIds);
+        }
+
         const favItems = allItems.filter((item) => favIds.includes(item[idKey]));
+
+        if (type === 'vehicles') {
+          console.log(`[${type}] Filtered favorite items:`, favItems);
+        }
 
         if (favItems.length === 0) {
           emptyMsg.style.display = "block";
@@ -132,6 +142,9 @@
         emptyMsg.style.display = "none";
 
         favItems.forEach((item) => {
+          if (type === 'vehicles') {
+            console.log(`[${type}] Rendering item:`, item);
+          }
           const tr = document.createElement("tr");
           const id = item[idKey];
 
@@ -155,6 +168,9 @@
           favTd.appendChild(favBtn);
           tr.appendChild(favTd);
           tbody.appendChild(tr);
+          if (type === 'vehicles') {
+            console.log(`[${type}] Appended row to tbody:`, tr);
+          }
         });
       }
 
@@ -186,6 +202,9 @@
 
           header.addEventListener("click", () => {
             const rows = Array.from(tbody.querySelectorAll("tr"));
+            if (rows.length <= 1) {
+              return;
+            }
             const ascending = header.dataset.asc !== "true";
             header.dataset.asc = ascending;
 
