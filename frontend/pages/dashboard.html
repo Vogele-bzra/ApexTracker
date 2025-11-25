@@ -106,17 +106,35 @@
       function isSaved(type, id) {
         if (type === "teams") return savedTeams.includes(id);
         if (type === "drivers") return savedDrivers.includes(id);
+        // For vehicles, we check against the _id
         return savedVehicles.includes(id);
       }
 
       function toggleFavorite(type, id, btn) {
         let list;
-        if (type === "teams") list = savedTeams;
-        else if (type === "drivers") list = savedDrivers;
-        else list = savedVehicles;
+        let limit = 0;
+        let typeName = "";
+
+        if (type === "teams") {
+          list = savedTeams;
+          limit = 1;
+          typeName = "Team";
+        } else if (type === "drivers") {
+          list = savedDrivers;
+          limit = 2;
+          typeName = "Fahrer";
+        } else {
+          list = savedVehicles;
+          limit = 1;
+          typeName = "Fahrzeug";
+        }
 
         const idx = list.indexOf(id);
         if (idx === -1) {
+          if (list.length >= limit) {
+            alert(`Du kannst nur ${limit} ${typeName} in deiner Garage speichern.`);
+            return;
+          }
           list.push(id);
           btn.textContent = "★";
           btn.classList.add("active");
